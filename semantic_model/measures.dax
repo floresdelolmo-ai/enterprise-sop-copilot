@@ -1,0 +1,35 @@
+// ============================================================================
+// Modelo Semántico: SM_SOP_RAG_Observability (Direct Lake)
+// Tabla principal: fact_rag_telemetry
+// ============================================================================
+
+Total Consultas =
+COUNTROWS('fact_rag_telemetry')
+
+% Respuestas Aprobadas =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('fact_rag_telemetry'),
+        'fact_rag_telemetry'[guardrail_status] = "APPROVED_ANSWERED"
+    ),
+    [Total Consultas],
+    0
+)
+
+Amenazas Bloqueadas (Guardrails) =
+CALCULATE(
+    COUNTROWS('fact_rag_telemetry'),
+    'fact_rag_telemetry'[guardrail_status] IN {
+        "BLOCKED_INJECTION",
+        "REJECTED_LOW_CONFIDENCE"
+    }
+)
+
+Latencia Media (ms) =
+AVERAGE('fact_rag_telemetry'[latency_ms])
+
+Total Tokens Consumidos =
+SUM('fact_rag_telemetry'[total_tokens])
+
+Score Confianza Medio =
+AVERAGE('fact_rag_telemetry'[similarity_score])

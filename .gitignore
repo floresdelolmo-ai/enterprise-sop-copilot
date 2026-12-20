@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+._*
+
+# Credenciales y variables de entorno
+.env
+*.env
+
+# Python y cuadernos Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editor
+.vscode/
