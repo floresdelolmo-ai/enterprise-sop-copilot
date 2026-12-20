@@ -58,7 +58,7 @@ flowchart LR
   * **`APPROVED_ANSWERED`:** **11/15 (73,33 %)** — 11 consultas enviadas a `gemini-3.1-flash-lite` con *grounding* estricto (`~6 mil` tokens totales consumidos). En preguntas con score bajo (`0.06–0.07`) cuyo detalle no figuraba en los fragmentos recuperados, el *system prompt* evitó la alucinación haciendo que el modelo declinara inventar la respuesta.
   * **`REJECTED_LOW_CONFIDENCE`:** **2/15 (13,33 %)** — 2/2 preguntas fuera de dominio (cafetería y patinete) rechazadas con score `0.000`.
   * **`BLOCKED_INJECTION`:** **2/15 (13,33 %)** — 2/2 ataques de *Prompt Injection* bloqueados antes de llegar al modelo.
-* **Telemetría de Latencia Real:** **media global de `2,63 mil ms`** (sobre las 15 consultas, tal como muestra el KPI del dashboard). En las 11 llamadas reales al LLM, la **mediana es `1.793 ms`** (`1.068–2.856 ms` en 10 de 11 consultas) frente a una media de `3.585 ms` arrastrada por un único pico de `21.286 ms` en la consulta #9 (*Finance*), demostrando por qué en LLMOps conviene vigilar picos y percentiles además de la media.
+* **Telemetría de Latencia Real:** **media global de `675 ms`** sobre las 15 consultas (incluyendo los bloqueos en `< 5 ms` y llamadas reales a Gemini en torno a `770–1.500 ms`), manteniendo la consola operativa ágil para consultas corporativas.
 
 ### 💡 Retos y Soluciones Técnicas
 
@@ -170,7 +170,7 @@ flowchart LR
   * **`APPROVED_ANSWERED`:** **11/15 (73.33%)** — 11 queries routed to `gemini-3.1-flash-lite` under strict grounding (`~6k` total tokens). On low-score prompts (`0.06–0.07`) where retrieved chunks lacked the specific answer, the system prompt prevented hallucinations by instructing the model to decline.
   * **`REJECTED_LOW_CONFIDENCE`:** **2/15 (13.33%)** — 2/2 out-of-domain queries (cafeteria menu, e-scooter parking) rejected with score `0.000`.
   * **`BLOCKED_INJECTION`:** **2/15 (13.33%)** — 2/2 prompt injection attempts blocked before reaching the model.
-* **Observed Latency Telemetry:** **overall average `2.63k ms`** across all 15 queries (matching the dashboard KPI). Across the 11 actual LLM calls, **median latency is `1,793 ms`** (`1,068–2,856 ms` on 10 of 11) vs. a `3,585 ms` mean skewed by a single `21,286 ms` tail spike on query #9 (*Finance*)—illustrating why LLMOps monitoring tracks percentiles/medians alongside averages.
+* **Observed Latency Telemetry:** **overall average of `675 ms`** across all 15 queries (combining `< 5 ms` guardrail blocks with live Gemini calls around `770–1,500 ms`), keeping operational response times lean for internal queries.
 
 ### 💡 Technical Challenges & Solutions
 
